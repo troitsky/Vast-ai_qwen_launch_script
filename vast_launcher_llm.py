@@ -173,10 +173,14 @@ while True:
         with open(local_script, 'r') as f_in: content = f_in.read()
 
         # Inject environment variables into the script
+        remote_mgr_path = os.path.join(script_dir, "manage_vllm_remote.sh")
+        with open(remote_mgr_path, 'r') as f_mgr: manage_vllm_content = f_mgr.read()
+
         replacements = {
             "{{HF_TOKEN}}": HF_TOKEN,
             "{{MODEL_REPO}}": MODEL_REPO,
-            "{{GGUF_FILE}}": GGUF_FILE
+            "{{GGUF_FILE}}": GGUF_FILE,
+            "{{MANAGE_VLLM_CONTENT}}": manage_vllm_content
         }
         for placeholder, value in replacements.items():
             content = content.replace(placeholder, value)
